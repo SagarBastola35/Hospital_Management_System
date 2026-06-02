@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>MediCare | Hospital Management System</title>
+    <!-- Font Awesome Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts: Inter + Fallback -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Login/Signup Container -->
+    <div class="auth-container" id="authContainer">
+      <div class="auth-box" id="loginBox">
+        <div class="auth-header">
+          <i class="fas fa-hospital-user"></i>
+          <h2>Welcome Back</h2>
+          <p>Login to access MediCare HMS</p>
+        </div>
+        <div class="auth-body">
+          <div id="loginError" class="error-message"></div>
+          <form id="loginForm">
+            <div class="input-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="doctor@medicare.com"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+          </form>
+          <div class="auth-footer">
+            <p>Don't have an account? <a onclick="showSignup()">Sign Up</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-box" id="signupBox" style="display: none">
+        <div class="auth-header">
+          <i class="fas fa-user-plus"></i>
+          <h2>Create Account</h2>
+          <p>Join MediCare Hospital Management System</p>
+        </div>
+        <div class="auth-body">
+          <div id="signupError" class="error-message"></div>
+          <div id="signupSuccess" class="success-message"></div>
+          <form id="signupForm">
+            <div class="input-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                id="signupName"
+                placeholder="Dr. John Doe"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                id="signupEmail"
+                placeholder="doctor@medicare.com"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label>Role</label>
+              <select id="signupRole" required>
+                <option value="Doctor">Doctor</option>
+                <option value="Nurse">Nurse</option>
+                <option value="Admin">Admin</option>
+                <option value="Receptionist">Receptionist</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label>Confirm Password</label>
+              <input
+                type="password"
+                id="signupConfirmPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Sign Up</button>
+          </form>
+          <div class="auth-footer">
+            <p>Already have an account? <a onclick="showLogin()">Login</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Wrapper -->
+    <div class="app-wrapper" id="appWrapper">
+      <!-- Navigation Bar -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="logo" onclick="navigateToHome()">
+            <i class="fas fa-hospital-user"></i>
+            <span>MediCare HMS</span>
+          </div>
+
+          <!-- Hamburger Menu Button for Mobile -->
+          <div class="hamburger-menu" id="hamburgerMenu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item" data-section="home">
+              <i class="fas fa-home"></i> Home
+            </li>
+            <li class="nav-item" data-section="dashboard">
+              <i class="fas fa-tachometer-alt"></i> Dashboard
+            </li>
+            <li class="nav-item" data-section="patients">
+              <i class="fas fa-users"></i> Patients
+            </li>
+            <li class="nav-item" data-section="appointments">
+              <i class="fas fa-calendar-check"></i> Appointments
+            </li>
+          </ul>
+
+          <div class="user-info">
+            <span id="userNameDisplay"></span>
+            <button class="logout-btn" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Overlay -->
+      <div class="mobile-overlay" id="mobileOverlay"></div>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Home Section -->
+        <section id="home-section" class="content-section">
+          <div class="hero-section">
+            <h1>Welcome to MediCare Hospital Management System</h1>
+            <p>
+              Your trusted partner in healthcare management. Streamline your
+              hospital operations with our comprehensive solution.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-card">
+              <i class="fas fa-users"></i>
+              <h3>Patient Management</h3>
+              <p>
+                Easily register, update, and manage patient records. Keep track
+                of medical history, diagnoses, and contact information.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-calendar-check"></i>
+              <h3>Appointment Scheduling</h3>
+              <p>
+                Schedule and manage patient appointments with our specialized
+                doctors. Track status and reduce waiting times.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-chart-line"></i>
+              <h3>Real-time Dashboard</h3>
+              <p>
+                Get instant insights with our analytics dashboard. Monitor
+                patient flow, appointments, and key metrics.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-shield-alt"></i>
+              <h3>Secure & Compliant</h3>
+              <p>
+                HIPAA compliant system with secure data storage. Your patients'
+                information is always protected.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-user-md"></i>
+              <h3>Expert Doctors</h3>
+              <p>
+                Access our network of specialized doctors across cardiology,
+                neurology, pediatrics, and orthopedics.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-mobile-alt"></i>
+              <h3>Responsive Design</h3>
+              <p>
+                Fully responsive design that works on desktop, tablet, and
+                mobile devices.
+              </p>
+            </div>
+          </div>
+
+          <div class="stats-showcase">
+            <h3>Why Choose MediCare?</h3>
+            <div class="showcase-grid">
+              <div class="showcase-item">
+                <div class="showcase-number">24/7</div>
+                <div class="showcase-label">Support Available</div>
+              </div>
+              <div class="showcase-item">
+                <div class="showcase-number">100%</div>
+                <div class="showcase-label">Data Security</div>
+              </div>
+              <div class="showcase-item">
+                <div class="showcase-number">500+</div>
+                <div class="showcase-label">Happy Patients</div>
+              </div>
+              <div class="showcase-item">
+                <div class="showcase-number">4+</div>
+                <div class="showcase-label">Specialties</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-section">
+            <h3>Ready to streamline your hospital management?</h3>
+            <p>
+              Start managing patients and appointments efficiently with MediCare
+              HMS.
+            </p>
+            <button class="btn-primary" onclick="navigateToDashboard()">
+              Go to Dashboard
+            </button>
+          </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section">
+          <div class="section-header">
+            <h1><i class="fas fa-chart-line"></i> Clinical Dashboard</h1>
+            <p>Real-time overview of hospital operations</p>
+          </div>
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-wheelchair"></i></div>
+              <div class="stat-info">
+                <h3 id="totalPatients">0</h3>
+                <p>Total Patients</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-stethoscope"></i></div>
+              <div class="stat-info">
+                <h3 id="totalAppointments">0</h3>
+                <p>Scheduled Appointments</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+              <div class="stat-info">
+                <h3>4</h3>
+                <p>Specialists Onboard</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-calendar-week"></i></div>
+              <div class="stat-info">
+                <h3 id="upcomingCount">0</h3>
+                <p>Upcoming (Next 7d)</p>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-activity">
+            <div class="recent-patients">
+              <h3><i class="fas fa-user-injured"></i> Recent Patients</h3>
+              <div class="recent-list" id="recentPatientsList">
+                <p>Loading...</p>
+              </div>
+            </div>
+            <div class="quick-tip">
+              <i class="fas fa-notes-medical"></i>
+              <p>
+                Use Patients section to register new entries.<br />Appointments
+                automatically sync with patient records.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Patients Section -->
+        <section id="patients-section" class="content-section">
+          <div class="section-header">
+            <h1><i class="fas fa-address-card"></i> Patient Registry</h1>
+            <p>Manage all medical records, edit or delete entries</p>
+          </div>
+          <div class="form-card">
+            <h3><i class="fas fa-plus-circle"></i> Register New Patient</h3>
+            <form id="addPatientForm">
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Full Name *</label>
+                  <input
+                    type="text"
+                    id="patName"
+                    placeholder="e.g., Emily Clarke"
+                    required
+                  />
+                </div>
+                <div class="input-group">
+                  <label>Age *</label>
+                  <input
+                    type="number"
+                    id="patAge"
+                    placeholder="Age"
+                    min="0"
+                    max="120"
+                    required
+                  />
+                </div>
+                <div class="input-group">
+                  <label>Gender *</label>
+                  <select id="patGender" required>
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Contact *</label>
+                  <input
+                    type="tel"
+                    id="patContact"
+                    placeholder="Phone number"
+                    required
+                  />
+                </div>
+                <div class="input-group">
+                  <label>Diagnosis / Condition</label>
+                  <input
+                    type="text"
+                    id="patDisease"
+                    placeholder="e.g., Hypertension"
+                  />
+                </div>
+                <div class="input-group btn-group-add">
+                  <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Add Patient
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="data-table-container">
+            <h3><i class="fas fa-list-ul"></i> All Patients</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Diagnosis</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="patientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments-section" class="content-section">
+          <div class="section-header">
+            <h1><i class="fas fa-calendar-alt"></i> Appointment Scheduler</h1>
+            <p>Book, reschedule or cancel patient appointments</p>
+          </div>
+          <div class="form-card">
+            <h3><i class="fas fa-clock"></i> Schedule New Appointment</h3>
+            <form id="addAppointmentForm">
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Patient *</label>
+                  <select id="appPatientId" required>
+                    <option value="">-- Select Patient --</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Doctor *</label>
+                  <select id="appDoctorId" required>
+                    <option value="">-- Select Doctor --</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Date *</label>
+                  <input type="date" id="appDate" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Time *</label>
+                  <input type="time" id="appTime" required />
+                </div>
+                <div class="input-group">
+                  <label>Status</label>
+                  <select id="appStatus">
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+                <div class="input-group btn-group-add">
+                  <button type="submit" class="btn-primary">
+                    <i class="fas fa-bookmark"></i> Book Appointment
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="data-table-container">
+            <h3><i class="fas fa-table-list"></i> Appointments Log</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appointmentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <p>
+            &copy; 2026 MediCare Hospital Management System | Secure & HIPAA
+            Compliant
+          </p>
+          <p>
+            <i class="fas fa-database"></i> Data persists locally | All changes
+            stored in your browser
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="editPatientModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="closePatientModal">&times;</span>
+        <h3><i class="fas fa-user-edit"></i> Edit Patient Details</h3>
+        <form id="editPatientForm">
+          <input type="hidden" id="editPatientId" />
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="editPatName" required />
+          </div>
+          <div class="input-group">
+            <label>Age</label>
+            <input type="number" id="editPatAge" required />
+          </div>
+          <div class="input-group">
+            <label>Gender</label>
+            <select id="editPatGender">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Contact</label>
+            <input type="text" id="editPatContact" required />
+          </div>
+          <div class="input-group">
+            <label>Diagnosis</label>
+            <input type="text" id="editPatDisease" />
+          </div>
+          <button type="submit" class="btn-primary">Update Patient</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="editAppointmentModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeAppointmentModal">&times;</span>
+        <h3><i class="fas fa-calendar-edit"></i> Edit Appointment</h3>
+        <form id="editAppointmentForm">
+          <input type="hidden" id="editAppointmentId" />
+          <div class="input-group">
+            <label>Patient</label>
+            <select id="editAppPatientId" required></select>
+          </div>
+          <div class="input-group">
+            <label>Doctor</label>
+            <select id="editAppDoctorId" required></select>
+          </div>
+          <div class="input-group">
+            <label>Date</label>
+            <input type="date" id="editAppDate" required />
+          </div>
+          <div class="input-group">
+            <label>Time</label>
+            <input type="time" id="editAppTime" required />
+          </div>
+          <div class="input-group">
+            <label>Status</label>
+            <select id="editAppStatus">
+              <option>Scheduled</option>
+              <option>Completed</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
